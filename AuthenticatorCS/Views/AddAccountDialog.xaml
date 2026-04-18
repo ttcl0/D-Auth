@@ -1,0 +1,81 @@
+<Window x:Class="Authenticator.Views.AddAccountDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:cv="clr-namespace:Authenticator.Converters"
+        Title="Add Account"
+        Width="440" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BrBackground}"
+        FontFamily="{StaticResource FUI}">
+
+    <Window.Resources>
+        <cv:StringNotEmptyToVisibilityConverter x:Key="StrVis"/>
+    </Window.Resources>
+
+    <StackPanel Margin="28 24 28 24">
+        <TextBlock Text="Add Account" FontSize="17" FontWeight="SemiBold"
+                   Foreground="{StaticResource BrText}" Margin="0 0 0 20"/>
+
+        <!-- Name -->
+        <TextBlock Text="Account Name" Foreground="{StaticResource BrMuted}"
+                   FontSize="11" Margin="0 0 0 4"/>
+        <TextBox x:Name="TbName" Style="{StaticResource DarkTextBox}"
+                 Margin="0 0 0 14"/>
+
+        <!-- Issuer (optional) -->
+        <TextBlock Text="Issuer  (optional)" Foreground="{StaticResource BrMuted}"
+                   FontSize="11" Margin="0 0 0 4"/>
+        <TextBox x:Name="TbIssuer" Style="{StaticResource DarkTextBox}"
+                 Margin="0 0 0 14"/>
+
+        <!-- Secret -->
+        <TextBlock Text="Secret Key" Foreground="{StaticResource BrMuted}"
+                   FontSize="11" Margin="0 0 0 4"/>
+        <TextBox x:Name="TbSecret" Style="{StaticResource DarkTextBox}"
+                 FontFamily="{StaticResource FMono}"
+                 CharacterCasing="Upper"
+                 Margin="0 0 0 14"/>
+
+        <!-- Advanced row -->
+        <Expander Header="Advanced options"
+                  Foreground="{StaticResource BrMuted}"
+                  Margin="0 0 0 16">
+            <Grid Margin="0 10 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Digits (6–8)" Foreground="{StaticResource BrMuted}"
+                               FontSize="11" Margin="0 0 0 4"/>
+                    <TextBox x:Name="TbDigits" Style="{StaticResource DarkTextBox}" Text="6"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Period (seconds)" Foreground="{StaticResource BrMuted}"
+                               FontSize="11" Margin="0 0 0 4"/>
+                    <TextBox x:Name="TbPeriod" Style="{StaticResource DarkTextBox}" Text="30"/>
+                </StackPanel>
+            </Grid>
+        </Expander>
+
+        <!-- Error -->
+        <Border Background="#331F3030" CornerRadius="6" Padding="12 8"
+                Margin="0 0 0 14"
+                Visibility="{Binding ElementName=TbError, Path=Text, Converter={StaticResource StrVis}}">
+            <TextBlock x:Name="TbError" Foreground="{StaticResource BrRed}"
+                       FontSize="12" TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="Cancel_Click" Margin="0 0 8 0"/>
+            <Button Content="Add Account"
+                    Style="{StaticResource PrimaryButton}"
+                    Click="Add_Click" IsDefault="True"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
